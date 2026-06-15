@@ -1,0 +1,336 @@
+package gui;
+
+import java.awt.BorderLayout;
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JLabel;
+import java.awt.Font;
+import java.awt.Color;
+import java.awt.Component;
+import javax.swing.Box;
+import javax.swing.border.LineBorder;
+import java.awt.Panel;
+import javax.swing.JEditorPane;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.JTable;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import arreglos.arregloCliente;
+import clases.Cliente;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseEvent;
+
+
+public class VCliente extends JFrame implements ActionListener, MouseListener {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JLabel lblNewLabel;
+	private JPanel panel;
+	private JLabel lblNewLabel_2;
+	private JTextField txtNombre;
+	private JLabel lblNewLabel_3;
+	private JTextField txtRuc;
+	private JLabel lblNewLabel_4;
+	private JTextField txtDirección;
+	private JPanel panel_1;
+	private JScrollPane scrollPane;
+	private DefaultTableModel modelo;
+	private JTable tblClientes;
+	private JLabel lblListasDeC;
+	private JButton btnNewButton;
+	private JButton btnNewButton_2;
+	private JButton btnNewButton_3;
+	
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					VCliente frame = new VCliente();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public VCliente() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 780, 492);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		{
+			lblNewLabel = new JLabel("GESTIÓN DE CLIENTES");
+			lblNewLabel.setBounds(280, 11, 210, 24);
+			lblNewLabel.setForeground(new Color(53, 97, 198));
+			lblNewLabel.setFont(new Font("Arial", Font.BOLD, 18));
+			contentPane.add(lblNewLabel);
+		}
+		{
+			panel = new JPanel();
+			panel.setBorder(new LineBorder(new Color(0, 0, 0), 1, true));
+			panel.setBounds(10, 45, 750, 147);
+			contentPane.add(panel);
+			panel.setLayout(null);
+			{
+				lblNewLabel_2 = new JLabel("Nombres:");
+				lblNewLabel_2.setFont(new Font("Arial", Font.BOLD, 11));
+				lblNewLabel_2.setBounds(10, 36, 65, 14);
+				panel.add(lblNewLabel_2);
+			}
+			{
+				txtNombre = new JTextField();
+				txtNombre.setBounds(70, 33, 180, 20);
+				panel.add(txtNombre);
+				txtNombre.setColumns(10);
+			}
+			{
+				lblNewLabel_3 = new JLabel("RUC:");
+				lblNewLabel_3.setFont(new Font("Arial", Font.BOLD, 11));
+				lblNewLabel_3.setBounds(10, 64, 65, 14);
+				panel.add(lblNewLabel_3);
+			}
+			{
+				txtRuc = new JTextField();
+				txtRuc.setColumns(10);
+				txtRuc.setBounds(70, 61, 180, 20);
+				panel.add(txtRuc);
+			}
+			{
+				lblNewLabel_4 = new JLabel("Dirección:");
+				lblNewLabel_4.setFont(new Font("Arial", Font.BOLD, 11));
+				lblNewLabel_4.setBounds(10, 89, 65, 14);
+				panel.add(lblNewLabel_4);
+			}
+			{
+				txtDirección = new JTextField();
+				txtDirección.setColumns(10);
+				txtDirección.setBounds(70, 86, 180, 20);
+				panel.add(txtDirección);
+			}
+			{
+				btnNewButton = new JButton("💾 Guardar");
+				btnNewButton.addActionListener(this);
+				btnNewButton.setBounds(269, 4, 110, 28);
+				panel.add(btnNewButton);
+			}
+			{
+				btnNewButton_2 = new JButton("✏️ Modificar");
+				btnNewButton_2.addActionListener(this);
+				btnNewButton_2.setBounds(509, 4, 120, 28);
+				panel.add(btnNewButton_2);
+			}
+			{
+				btnNewButton_3 = new JButton("🗑️ Eliminar");
+				btnNewButton_3.addActionListener(this);
+				btnNewButton_3.setBounds(639, 4, 103, 28);
+				panel.add(btnNewButton_3);
+			}
+			{
+				btnBuscar = new JButton("🔍 Buscar");
+				btnBuscar.addActionListener(this);
+				btnBuscar.setBounds(389, 4, 110, 28);
+				panel.add(btnBuscar);
+			}
+			{
+				txtTeléfono = new JTextField();
+				txtTeléfono.setColumns(10);
+				txtTeléfono.setBounds(70, 114, 180, 20);
+				panel.add(txtTeléfono);
+			}
+			{
+				lblNewLabel_1 = new JLabel("Teléfono:");
+				lblNewLabel_1.setFont(new Font("Arial", Font.BOLD, 11));
+				lblNewLabel_1.setBounds(10, 116, 65, 14);
+				panel.add(lblNewLabel_1);
+			}
+			{
+				lblNewLabel_5 = new JLabel("ID Cliente:");
+				lblNewLabel_5.setFont(new Font("Arial", Font.BOLD, 11));
+				lblNewLabel_5.setBounds(10, 11, 65, 14);
+				panel.add(lblNewLabel_5);
+			}
+			{
+				txtIdCliente = new JTextField();
+				txtIdCliente.setColumns(10);
+				txtIdCliente.setBounds(70, 8, 180, 20);
+				panel.add(txtIdCliente);
+			}
+		}
+		{
+			panel_1 = new JPanel();
+			panel_1.setLayout(null);
+			panel_1.setBorder(new LineBorder(new Color(0, 0, 0), 1, true));
+			panel_1.setBounds(10, 203, 750, 242);
+			contentPane.add(panel_1);
+			{
+				scrollPane = new JScrollPane();
+				scrollPane.setBounds(10, 46, 730, 185);
+				panel_1.add(scrollPane);
+				{
+					tblClientes = new JTable();
+					tblClientes.addMouseListener(this);
+					scrollPane.setViewportView(tblClientes);
+				}
+			}
+				{
+					lblListasDeC = new JLabel("LISTAS DE CLIENTES");
+					lblListasDeC.setForeground(new Color(53, 97, 198));
+					lblListasDeC.setFont(new Font("Arial", Font.BOLD, 14));
+					lblListasDeC.setBounds(325, 11, 145, 24);
+					panel_1.add(lblListasDeC);
+					String columnas[] = {
+							"ID",
+							"Nombres",
+						    "RUC",
+						    "Dirección",
+						    "Teléfono"
+						};
+					modelo = new DefaultTableModel(null, columnas);
+					tblClientes.setModel(modelo);
+					Listar();
+				}
+		}
+	}
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource() == btnBuscar) {
+			do_btnBuscar_actionPerformed(e);
+		}
+		if (e.getSource() == btnNewButton_3) {
+			do_btnEliminar_actionPerformed(e);
+		}
+		if (e.getSource() == btnNewButton_2) {
+			do_btnModificar_actionPerformed(e);
+		}
+		if (e.getSource() == btnNewButton) {
+			do_btnNewButton_actionPerformed(e);
+		}
+	}
+	arregloCliente ac = new arregloCliente();
+	private int filaSeleccionada = -1;
+	private JButton btnBuscar;
+	private JTextField txtTeléfono;
+	private JLabel lblNewLabel_1;
+	private JLabel lblNewLabel_5;
+	private JTextField txtIdCliente;
+	
+	protected void do_btnNewButton_actionPerformed(ActionEvent e) {
+		Guardar();
+	}
+	protected void do_btnModificar_actionPerformed(ActionEvent e) {
+		Modificar();
+	}
+	protected void do_btnEliminar_actionPerformed(ActionEvent e) {
+		Eliminar();
+	}
+	protected void do_btnBuscar_actionPerformed(ActionEvent e) {
+		Buscar();
+	}
+	void Listar()
+	{
+		modelo.setRowCount(0);
+		for (int i = 0; i < ac.tamaño(); i++) {
+			Cliente c = ac.obtener(i);
+			modelo.addRow(new Object[] {c.getIdCliente(),c.getNombre(),c.getRuc(),c.getDirección(),c.getTeléfono()
+			});
+		}
+	}
+	void Guardar() {
+		Cliente c = new Cliente(txtIdCliente.getText(),txtNombre.getText(),txtRuc.getText(),txtDirección.getText(),txtTeléfono.getText());
+		ac.adicionar(c);
+		Listar();
+		Limpiar();	
+	}
+	void Limpiar() {
+		 txtNombre.setText("");
+		 txtRuc.setText("");
+		 txtDirección.setText("");
+		 txtTeléfono.setText("");
+		 txtNombre.requestFocus();
+	}
+	void Modificar() {
+		if (filaSeleccionada == -1) {
+			return;
+		}
+		Cliente c = new Cliente(txtIdCliente.getText(),txtNombre.getText(),txtRuc.getText(), txtDirección.getText(), txtTeléfono.getText());
+		ac.modificar(filaSeleccionada, c);
+		Listar();
+		Limpiar();
+		filaSeleccionada = -1;
+	}
+	void Eliminar() {
+		if(filaSeleccionada == -1) {
+	        JOptionPane.showMessageDialog(this, "Seleccione un cliente de la tabla");
+	        return;
+	    }
+	    ac.eliminar(filaSeleccionada);
+	    Listar();
+	    Limpiar();
+	    filaSeleccionada = -1;   	    	
+	}
+	void Buscar() {
+		String ruc = txtRuc.getText().trim();
+		int posi = ac.buscar(ruc);
+		if (posi == -1) {
+			JOptionPane.showMessageDialog(this, "No existe cliente con ese RUC");
+			return;
+		}
+		Cliente c = ac.obtener(posi);
+		txtIdCliente.setText(c.getIdCliente());
+	    txtNombre.setText(c.getNombre());
+		txtRuc.setText(c.getRuc());
+	    txtDirección.setText(c.getDirección());
+	    txtTeléfono.setText(c.getTeléfono());
+
+	    filaSeleccionada = posi;
+	    tblClientes.setRowSelectionInterval(posi, posi);
+	    tblClientes.scrollRectToVisible(
+	            tblClientes.getCellRect(posi, 0, true));
+	}
+	public void mouseClicked(MouseEvent e) {
+		if (e.getSource() == tblClientes) {
+			do_tblClientes_mouseClicked(e);
+		}
+	}
+	public void mouseEntered(MouseEvent e) {
+	}
+	public void mouseExited(MouseEvent e) {
+	}
+	public void mousePressed(MouseEvent e) {
+	}
+	public void mouseReleased(MouseEvent e) {
+	}
+	protected void do_tblClientes_mouseClicked(MouseEvent e) {
+		filaSeleccionada = tblClientes.getSelectedRow();
+
+	    txtRuc.setText(
+	            tblClientes.getValueAt(filaSeleccionada, 0).toString());
+
+	    txtNombre.setText(
+	            tblClientes.getValueAt(filaSeleccionada, 1).toString());
+
+	    txtDirección.setText(
+	            tblClientes.getValueAt(filaSeleccionada, 2).toString());
+
+	    txtTeléfono.setText(
+	            tblClientes.getValueAt(filaSeleccionada, 3).toString());
+	}
+}

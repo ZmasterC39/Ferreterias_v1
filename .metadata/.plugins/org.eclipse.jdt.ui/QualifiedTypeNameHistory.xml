@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="arreglos.arregloCliente"/>
+    <fullyQualifiedTypeName name="clases.Cliente"/>
+    <fullyQualifiedTypeName name="clases.Proveedor"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="clases.Producto"/>
+    <fullyQualifiedTypeName name="gui.VProducto"/>
+    <fullyQualifiedTypeName name="javax.swing.JOptionPane"/>
+    <fullyQualifiedTypeName name="arreglos.arregloProducto"/>
+    <fullyQualifiedTypeName name="arreglos.arregloProveedor"/>
+</qualifiedTypeNameHistroy>

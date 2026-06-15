@@ -1,0 +1,177 @@
+package gui;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JLabel;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.JTextField;
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+
+public class VProducto extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JLabel lblNewLabel;
+	private JLabel lblNewLabel_1;
+	private JTextField textField;
+	private JLabel lblNewLabel_2;
+	private JLabel lblNewLabel_3;
+	private JLabel lblNewLabel_4;
+	private JLabel lblNewLabel_5;
+	private JTextField textField_1;
+	private JTextField textField_2;
+	private JTextField textField_3;
+	private JTextField textField_4;
+	private JButton btnNewButton;
+	private JButton btnNewButton_1;
+	private JButton btnNewButton_2;
+	private JButton btnBuscar;
+	private JScrollPane scrollPane;
+	private JLabel lblNewLabel_6;
+	private JTextField textField_5;
+	private JTable tlbProductos;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					VProducto frame = new VProducto();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public VProducto() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 850, 288);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		{
+			lblNewLabel = new JLabel("GESTIÓN DE PROVEEDORES");
+			lblNewLabel.setForeground(new Color(53, 97, 198));
+			lblNewLabel.setFont(new Font("Arial", Font.BOLD, 18));
+			lblNewLabel.setBounds(135, 11, 267, 24);
+			contentPane.add(lblNewLabel);
+		}
+		{
+			lblNewLabel_1 = new JLabel("ID Proveedor:");
+			lblNewLabel_1.setFont(new Font("Arial", Font.BOLD, 11));
+			lblNewLabel_1.setBounds(10, 51, 78, 14);
+			contentPane.add(lblNewLabel_1);
+		}
+		{
+			textField = new JTextField();
+			textField.setColumns(10);
+			textField.setBounds(104, 48, 127, 20);
+			contentPane.add(textField);
+		}
+		{
+			lblNewLabel_2 = new JLabel("Descripción:");
+			lblNewLabel_2.setFont(new Font("Arial", Font.BOLD, 11));
+			lblNewLabel_2.setBounds(10, 82, 78, 14);
+			contentPane.add(lblNewLabel_2);
+		}
+		{
+			lblNewLabel_3 = new JLabel("Marca:");
+			lblNewLabel_3.setFont(new Font("Arial", Font.BOLD, 11));
+			lblNewLabel_3.setBounds(10, 115, 78, 14);
+			contentPane.add(lblNewLabel_3);
+		}
+		{
+			lblNewLabel_4 = new JLabel("Stock:");
+			lblNewLabel_4.setFont(new Font("Arial", Font.BOLD, 11));
+			lblNewLabel_4.setBounds(10, 144, 78, 14);
+			contentPane.add(lblNewLabel_4);
+		}
+		{
+			lblNewLabel_5 = new JLabel("Precio Costo:");
+			lblNewLabel_5.setFont(new Font("Arial", Font.BOLD, 11));
+			lblNewLabel_5.setBounds(10, 177, 78, 14);
+			contentPane.add(lblNewLabel_5);
+		}
+		{
+			textField_1 = new JTextField();
+			textField_1.setColumns(10);
+			textField_1.setBounds(104, 79, 212, 20);
+			contentPane.add(textField_1);
+		}
+		{
+			textField_2 = new JTextField();
+			textField_2.setColumns(10);
+			textField_2.setBounds(104, 112, 127, 20);
+			contentPane.add(textField_2);
+		}
+		{
+			textField_3 = new JTextField();
+			textField_3.setColumns(10);
+			textField_3.setBounds(104, 141, 127, 20);
+			contentPane.add(textField_3);
+		}
+		{
+			textField_4 = new JTextField();
+			textField_4.setColumns(10);
+			textField_4.setBounds(104, 172, 127, 20);
+			contentPane.add(textField_4);
+		}
+		{
+			btnNewButton = new JButton("💾 Guardar");
+			btnNewButton.setBounds(328, 46, 110, 28);
+			contentPane.add(btnNewButton);
+		}
+		{
+			btnNewButton_1 = new JButton("✏️ Modificar");
+			btnNewButton_1.setBounds(568, 46, 120, 28);
+			contentPane.add(btnNewButton_1);
+		}
+		{
+			btnNewButton_2 = new JButton("🗑️ Eliminar");
+			btnNewButton_2.setBounds(698, 46, 103, 28);
+			contentPane.add(btnNewButton_2);
+		}
+		{
+			btnBuscar = new JButton("🔍 Buscar");
+			btnBuscar.setBounds(448, 46, 110, 28);
+			contentPane.add(btnBuscar);
+		}
+		{
+			scrollPane = new JScrollPane();
+			scrollPane.setToolTipText("");
+			scrollPane.setBounds(284, 115, 542, 128);
+			contentPane.add(scrollPane);
+			{
+				tlbProductos = new JTable();
+				scrollPane.setViewportView(tlbProductos);
+			}
+		}
+		{
+			lblNewLabel_6 = new JLabel("Precio Venta");
+			lblNewLabel_6.setFont(new Font("Arial", Font.BOLD, 11));
+			lblNewLabel_6.setBounds(10, 206, 78, 14);
+			contentPane.add(lblNewLabel_6);
+		}
+		{
+			textField_5 = new JTextField();
+			textField_5.setColumns(10);
+			textField_5.setBounds(104, 203, 127, 20);
+			contentPane.add(textField_5);
+		}
+
+	}
+}

@@ -1,0 +1,39 @@
+package arreglos;
+
+import java.util.ArrayList;
+
+import clases.Proveedor;
+
+public class arregloProveedor {
+	private ArrayList<Proveedor> lista;
+	
+	public arregloProveedor() {
+		lista = new ArrayList<>();
+		
+		
+	}
+	
+	public void adicionar(Proveedor p) {
+		lista.add(p);
+	}
+	public int tamaño () {
+		return lista.size();
+	}
+	public Proveedor obtener(int i) {
+		return lista.get(i);
+	}
+	public void eliminar(int i) {
+		lista.remove(i);
+	}
+	public void modificar(int posi, Proveedor nuevo) {
+		lista.set(posi, nuevo);
+	}
+	public int buscar(String id) {
+		for (int i = 0; i < lista.size(); i++) {
+			if (lista.get(i).getIdProveedor().equalsIgnoreCase(id)) {
+				return i;
+			}
+		}
+		return -1;
+	}
+}
